@@ -11,22 +11,24 @@ A lightweight Python CLI tool to verify that copied files match their originals 
 
 ## Installation
 
-1. Download `verify_copy.py`:
-
-2. Install system-wide to `/usr/local/bin`:
-   ```bash
-   sudo cp verify_copy.py /usr/local/bin/verify-copy
-   sudo chown root:root /usr/local/bin/verify-copy
-   sudo chmod 755 /usr/local/bin/verify-copy
-   ```
-   OR Download and run installation script `install.sh`. 
-
-3. *(Optional)* Install `xxhash` for faster hashing on high-speed NVMe SSDs:
+### Clone the repository and run installation command
+```bash
+git clone https://github.com/hektr/verify-copy
+cd verify-copy
+bash install.sh
+```
+The installation script simply copies `verify_copy.py` to `/usr/local/bin/verify-copy` and sets the required executable permissions (`755`).
+*(Optional)* Install `xxhash` for faster hashing on high-speed NVMe SSDs:
    ```bash
    sudo apt install python3-xxhash
    ```
 
 ## Usage
+
+Show help
+```bash
+verify-copy --help
+```
 
 Run with `sudo` so the script can clear the Linux page cache for 100% accurate physical read verification:
 
@@ -34,6 +36,11 @@ Run with `sudo` so the script can clear the Linux page cache for 100% accurate p
 ```bash
 sudo verify-copy /path/to/source /path/to/destination
 ```
+> **Tip:** Both relative and absolute paths are supported. If you open a terminal directly inside your source directory, you can simply pass `.` (the current directory) as the source path:
+> ```bash
+> sudo verify-copy . /media/user/USB_FLASH
+> ```
+
 * Recursively compares all files in `source` and `destination`.
 * If any corrupted files (size or hash mismatch) are found, the tool will ask to rename them in `destination` with the `_CORRUPTED_` prefix (e.g., `_CORRUPTED_Movie.mkv`). **Confirm with `y`** so the tool can track which files need recovery in the next step.
 
