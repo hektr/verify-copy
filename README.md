@@ -19,6 +19,7 @@ A lightweight Python CLI tool to verify that copied files match their originals 
    sudo chown root:root /usr/local/bin/verify-copy
    sudo chmod 755 /usr/local/bin/verify-copy
    ```
+   OR Download and run installation script `install.sh`. 
 
 3. *(Optional)* Install `xxhash` for faster hashing on high-speed NVMe SSDs:
    ```bash
